@@ -1,0 +1,24 @@
+[package]
+name = "vcd-facts"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+license = "MIT OR Apache-2.0"
+description = "Read an Icarus Verilog VCD and emit timed scalar signal facts."
+readme = "README.md"
+repository = "https://github.com/SuperInstance/vcd-facts"
+homepage = "https://github.com/SuperInstance/vcd-facts"
+keywords = ['vcd', 'verilog', 'facts', 'parser']
+categories = ['parser-implementations', 'hardware-support']
+
+[lib]
+name = "vcd_facts"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+closed-kb = { path = "../closed-kb", version = "0.1.3" }
+
+[lints.rust]
+unsafe_code = "forbid"
