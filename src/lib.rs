@@ -209,12 +209,18 @@ fn facts_from_vcd(vcd: &Vcd) -> Result<Vec<Fact>, Reject> {
     for signal in &vcd.signals {
         facts.push(Fact {
             pred: "signal".into(),
-            args: vec![Arg::Atom(signal.path.clone()), Arg::Int(i64::from(signal.width))],
+            args: vec![
+                Arg::Atom(signal.path.clone()),
+                Arg::Int(i64::from(signal.width)),
+            ],
         });
     }
     for change in &vcd.changes {
         let time = i64::try_from(change.time).map_err(|_| {
-            Reject::Malformed(format!("time {} does not fit a signed 64-bit fact", change.time))
+            Reject::Malformed(format!(
+                "time {} does not fit a signed 64-bit fact",
+                change.time
+            ))
         })?;
         let Value::Scalar(bit) = change.value else {
             continue;
@@ -381,7 +387,9 @@ impl<'a> Parser<'a> {
         let joined = body.join("");
         let (magnitude_text, unit_text) = split_timescale(&joined)?;
         let magnitude: u32 = magnitude_text.parse().map_err(|_| {
-            Reject::Malformed(format!("timescale magnitude {magnitude_text} is not an integer"))
+            Reject::Malformed(format!(
+                "timescale magnitude {magnitude_text} is not an integer"
+            ))
         })?;
         if magnitude == 0 {
             return Err(Reject::Malformed("timescale magnitude is 0".into()));
@@ -389,7 +397,9 @@ impl<'a> Parser<'a> {
         let unit = unit_text.to_ascii_lowercase();
         match unit.as_str() {
             "s" | "ms" | "us" | "ns" | "ps" | "fs" => Ok(Timescale { magnitude, unit }),
-            _ => Err(Reject::Malformed(format!("unknown timescale unit {unit_text}"))),
+            _ => Err(Reject::Malformed(format!(
+                "unknown timescale unit {unit_text}"
+            ))),
         }
     }
 
@@ -485,7 +495,9 @@ impl<'a> Parser<'a> {
                     value: Value::Real(real),
                 })
             }
-            _ => Err(Reject::Malformed(format!("unrecognized value change {token}"))),
+            _ => Err(Reject::Malformed(format!(
+                "unrecognized value change {token}"
+            ))),
         }
     }
 
@@ -593,7 +605,7 @@ fn parse_vector(text: &str) -> Result<Vec<Bit>, Reject> {
 }
 
 fn require_id(ids: &[&str], id: &str) -> Result<(), Reject> {
-    if ids.iter().any(|known| *known == id) {
+    if ids.contains(&id) {
         Ok(())
     } else {
         Err(Reject::Malformed(format!("unknown identifier {id}")))
@@ -605,7 +617,9 @@ fn split_timescale(joined: &str) -> Result<(&str, &str), Reject> {
         .find(|ch: char| !ch.is_ascii_digit())
         .ok_or_else(|| Reject::Malformed(format!("timescale {joined} has no unit")))?;
     if split == 0 {
-        return Err(Reject::Malformed(format!("timescale {joined} has no magnitude")));
+        return Err(Reject::Malformed(format!(
+            "timescale {joined} has no magnitude"
+        )));
     }
     Ok((&joined[..split], &joined[split..]))
 }
