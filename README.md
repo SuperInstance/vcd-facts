@@ -1,5 +1,7 @@
 # vcd-facts
 
+[Source](https://github.com/SuperInstance/vcd-facts) · [API docs](https://docs.rs/vcd-facts) · [crates.io](https://crates.io/crates/vcd-facts)
+
 `vcd-facts` reads an Icarus Verilog VCD and emits timed signal facts. A fact is a predicate with integer time and, for a scalar bit, a `0` or `1` value. A truncated or malformed file produces no facts.
 
 This is an observation crate. It does not parse Verilog, run a simulation, run Prolog, or prove the original hardware rules. A lifted waveform is not a claim that the design ran on silicon.
@@ -79,6 +81,12 @@ The battle tests lift an Icarus half-adder dump for all four input pairs, load t
 3. Do not invent a `0` or `1` for `x`, `z`, or a signal that never changed.
 4. Pass `facts_as_lines` to a query engine only after `Lifted::Facts`.
 5. Read [docs/guide.md](docs/guide.md) for the VCD subset and [docs/agents.md](docs/agents.md) for the call contract.
+
+## Related crates
+
+- [`closed-kb`](https://crates.io/crates/closed-kb): answers questions over these facts
+- [`guard-verilog`](https://crates.io/crates/guard-verilog): emits Verilog you can simulate
+- [`comb-check`](https://crates.io/crates/comb-check): refuses a loop in a netlist
 
 ## License
 

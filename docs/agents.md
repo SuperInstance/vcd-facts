@@ -34,3 +34,7 @@ On either reject, emit no facts for that file. Do not repair the VCD and retry a
 ## Out of scope
 
 Verilog parsing, simulation, Prolog proof, closed-world query answering, vector-to-scalar splitting, unit conversion, and any claim that a matching waveform is a board measurement.
+
+## Does not prove
+
+A successful lift does not prove that the Verilog is the intended design, that the testbench sampled the right times, that `x` settled, or that silicon would match Icarus.
